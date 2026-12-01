@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>SSC CGL Mains – 45 Days Target Plan</title>
+<style>
+:root{
+  --bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#26364e;
+  --text:#e8eef8;--muted:#93a4bb;--accent:#60a5fa;--accent2:#38bdf8;
+  --green:#34d399;--red:#fb7185;--input:#0c1728;--shadow:0 12px 32px #02061755;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2d 55%,#0b1220);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1120px;margin:auto;padding:22px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2563eb,#38bdf8);display:grid;place-items:center;font-weight:900;color:white;box-shadow:0 8px 24px #2563eb44}
+h1{font-size:clamp(20px,4vw,28px);line-height:1.2;margin:0}
+.subtitle{color:var(--muted);font-size:13px;margin-top:4px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:10px;font-weight:650;transition:.18s}
+.btn:hover{border-color:#5684bb;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#0284c7);border:0;color:white}
+.btn.danger{color:#fda4af}
+.btn.small{padding:6px 9px;font-size:13px}
+.panel{background:linear-gradient(160deg,#142238,#101a2b);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.stat-value{font-size:26px;font-weight:800;margin-top:4px}
+.progress-track{height:9px;background:#26364e;border-radius:99px;overflow:hidden;margin:12px 0 7px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#34d399,#38bdf8);border-radius:99px;transition:width .25s}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 2px 12px}
+.section-head h2{font-size:18px;margin:0}
+.day-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.day-card{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;min-height:112px;color:var(--text);transition:.18s}
+.day-card:hover{border-color:#60a5fa;transform:translateY(-2px);background:#172740}
+.day-card .day-num{font-weight:800;font-size:16px}
+.day-card .date{display:block;color:var(--muted);font-size:12px;margin-top:4px;min-height:18px}
+.day-card .hours{display:block;margin-top:12px;font-weight:750;font-size:14px}
+.day-card .tick{position:absolute;right:11px;top:10px;color:var(--green);font-weight:900;font-size:17px}
+.hidden{display:none!important}
+.back-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.day-title{font-size:25px;margin:0}
+.nav-buttons{display:flex;gap:7px}
+.day-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+label{font-size:12px;color:var(--muted);font-weight:650}
+input[type="text"],input[type="number"],input[type="date"],textarea{
+  width:100%;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 10px;outline:none;min-width:0
+}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #60a5fa1c}
+.date-field{width:min(190px,100%)}
+.total-box{margin-left:auto;background:#0d2b30;border:1px solid #17634f;border-radius:12px;padding:9px 14px;min-width:150px}
+.total-box span{display:block;color:#9ee7ca;font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+.total-box strong{font-size:22px;color:#d1fae5}
+.group{margin-top:14px}
+.group-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.group-head h3{margin:0;font-size:17px}
+.items{display:grid;gap:10px}
+.item-card{background:#101c2d;border:1px solid var(--line);border-radius:13px;padding:13px}
+.item-top{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:9px;align-items:end}
+.tasks{margin-top:12px;display:grid;gap:7px}
+.task-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:center}
+.task-row input[type="checkbox"]{width:17px;height:17px;accent-color:var(--green);cursor:pointer}
+.task-row input[type="text"]{padding:7px 9px}
+.task-row.done input[type="text"]{text-decoration:line-through;color:#8292a9;opacity:.75}
+.notes{margin-top:18px}
+textarea{resize:vertical;min-height:105px}
+.footer-actions{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.save-status{color:var(--muted);font-size:12px;margin-left:auto}
+.empty-hint{color:var(--muted);font-size:13px;padding:12px;border:1px dashed var(--line);border-radius:10px}
+@media(max-width:800px){.day-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){
+ .app{padding:15px 12px 32px}header{align-items:flex-start;flex-direction:column}
+ .stats{grid-template-columns:1fr 1fr}.stats .panel:last-child{grid-column:1/-1}
+ .day-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .day-card{padding:10px;min-height:104px}.item-top{grid-template-columns:minmax(0,1fr) 88px}
+ .item-top .remove-item{grid-column:1/-1;justify-self:end}
+ .total-box{margin-left:0}.day-meta{align-items:stretch}
+ .back-row{align-items:flex-start;flex-direction:column}.nav-buttons{width:100%}.nav-buttons .btn{flex:1}
+}
+@media(max-width:380px){.day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-value{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">45</div><div><h1>SSC CGL Mains – 45 Days Target Plan</h1><div class="subtitle">Your focused preparation dashboard · Saved on this device</div></div></div>
+  <div class="top-actions"><button class="btn" id="homeBtn" type="button">⌂ Home</button><button class="btn" id="exportBtn" type="button">Export backup</button><button class="btn" id="importBtn" type="button">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+</header>
+
+<main id="homePage">
+  <section class="stats">
+    <div class="panel"><div class="stat-label">Days planned</div><div class="stat-value" id="plannedStat">0 / 45</div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-meta"><span>Planning progress</span><span id="progressPct">0%</span></div></div>
+    <div class="panel"><div class="stat-label">Total study time</div><div class="stat-value" id="hoursStat">0h</div><div class="subtitle">Across all 45 days</div></div>
+    <div class="panel"><div class="stat-label">Tasks completed</div><div class="stat-value" id="tasksStat">0</div><div class="subtitle">Keep moving, one task at a time</div></div>
+  </section>
+  <div class="section-head"><h2>Your 45-day calendar</h2><span class="subtitle">Select a day to open its plan</span></div>
+  <section class="day-grid" id="dayGrid"></section>
+</main>
+
+<main id="detailPage" class="hidden">
+  <div class="back-row">
+    <div><div class="subtitle">45-day preparation plan</div><h2 class="day-title" id="dayHeading">Day 1</h2></div>
+    <div class="nav-buttons"><button class="btn" id="prevBtn" type="button">← Previous</button><button class="btn" id="nextBtn" type="button">Next →</button></div>
+  </div>
+  <section class="panel">
+    <div class="day-meta">
+      <div class="field date-field"><label for="dayDate">DATE</label><input type="date" id="dayDate"></div>
+      <div class="total-box"><span>Total study time</span><strong id="dayTotal">0h</strong></div>
+    </div>
+    <section class="group">
+      <div class="group-head"><h3>📚 Subjects</h3><button class="btn primary small" id="addSubject" type="button">＋ Add Subject</button></div>
+      <div class="items" id="subjectsList"></div>
+    </section>
+    <section class="group">
+      <div class="group-head"><h3>📝 Mocks</h3><button class="btn primary small" id="addMock" type="button">＋ Add Mock</button></div>
+      <div class="items" id="mocksList"></div>
+    </section>
+    <div class="notes field"><label for="dayNotes">EXTRA NOTES</label><textarea id="dayNotes" placeholder="Write reminders, topics to revise, mock analysis, or anything important..."></textarea></div>
+    <div class="footer-actions"><button class="btn primary" id="saveBtn" type="button">✓ Save Day</button><button class="btn danger" id="clearBtn" type="button">Clear this day</button><span class="save-status" id="saveStatus">Auto-save enabled</span></div>
+  </section>
+</main>
+</div>
+<script>
+(() => {
+  const KEY = "sscCgl45DayPlanner_v1";
+  const DEFAULT_SUBJECTS = ["Quant", "Reasoning", "English", "GA/GS"];
+  let data = loadData();
+  let currentDay = 1;
+  let saveTimer;
+
+  function blankDay() {
+    return { date:"", subjects:DEFAULT_SUBJECTS.map(title => ({title,time:"",tasks:[]})), mocks:[], notes:"" };
+  }
+  function loadData() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KEY) || "{}");
+      const days = {};
+      for (let i=1;i<=45;i++) {
+        const d = parsed.days && parsed.days[i];
+        days[i] = d && typeof d === "object" ? {
+          date: d.date || "",
+          subjects: Array.isArray(d.subjects) ? d.subjects : blankDay().subjects,
+          mocks: Array.isArray(d.mocks) ? d.mocks : [],
+          notes: d.notes || ""
+        } : blankDay();
+      }
+      return {days};
+    } catch(e) {
+      return {days:Object.fromEntries(Array.from({length:45},(_,i)=>[i+1,blankDay()]))};
+    }
+  }
+  function persist(showStatus=false) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      if (showStatus) status("Saved on this device ✓");
+    } catch(e) {
+      status("Could not save — device storage may be full");
+    }
+    renderHome();
+  }
+  function status(message) {
+    const el=document.getElementById("saveStatus");
+    if(el) el.textContent=message;
+  }
+  function scheduleSave() {
+    status("Saving…");
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>persist(),180);
+  }
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function num(value) {
+    const n=parseFloat(value);
+    return Number.isFinite(n) && n>0 ? n : 0;
+  }
+  function fmtHours(n) {
+    return Number.isInteger(n) ? n+"h" : n.toFixed(2).replace(/0+$/,"").replace(/\.$/,"")+"h";
+  }
+  function dayHours(day) {
+    return [...day.subjects,...day.mocks].reduce((sum,item)=>sum+num(item.time),0);
+  }
+  function hasData(day) {
+    return !!(day.date || day.notes.trim() ||
+      [...day.subjects,...day.mocks].some(x=>x.title.trim() || num(x.time)>0 || x.tasks.some(t=>t.text.trim() || t.done)));
+  }
+  function taskCounts(day) {
+    const all=[...day.subjects,...day.mocks].flatMap(x=>x.tasks);
+    return {done:all.filter(t=>t.done).length,total:all.length};
+  }
+  function renderHome() {
+    const days=Object.values(data.days);
+    const planned=days.filter(hasData).length;
+    const hours=days.reduce((s,d)=>s+dayHours(d),0);
+    const tasks=days.reduce((s,d)=>s+taskCounts(d).done,0);
+    document.getElementById("plannedStat").textContent=`${planned} / 45`;
+    document.getElementById("hoursStat").textContent=fmtHours(hours);
+    document.getElementById("tasksStat").textContent=tasks;
+    document.getElementById("progressFill").style.width=(planned/45*100)+"%";
+    document.getElementById("progressPct").textContent=Math.round(planned/45*100)+"%";
+    const grid=document.getElementById("dayGrid");
+    grid.innerHTML="";
+    for(let i=1;i<=45;i++){
+      const d=data.days[i], card=document.createElement("button");
+      card.type="button";card.className="day-card";
+      const date=d.date ? new Date(d.date+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"}) : "Date not set";
+      card.innerHTML=`${hasData(d)?'<span class="tick">✓</span>':''}<span class="day-num">Day ${i}</span><span class="date">${esc(date)}</span><span class="hours">${fmtHours(dayHours(d))}</span>`;
+      card.addEventListener("click",()=>openDay(i));
+      grid.appendChild(card);
+    }
+  }
+  function openDay(dayNo) {
+    currentDay=Math.min(45,Math.max(1,dayNo));
+    document.getElementById("homePage").classList.add("hidden");
+    document.getElementById("detailPage").classList.remove("hidden");
+    renderDay();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function showHome() {
+    document.getElementById("detailPage").classList.add("hidden");
+    document.getElementById("homePage").classList.remove("hidden");
+    renderHome();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function renderDay() {
+    const day=data.days[currentDay];
+    document.getElementById("dayHeading").textContent=`Day ${currentDay}`;
+    document.getElementById("dayDate").value=day.date;
+    document.getElementById("dayNotes").value=day.notes;
+    document.getElementById("prevBtn").disabled=currentDay===1;
+    document.getElementById("nextBtn").disabled=currentDay===45;
+    renderCollection("subjects",day.subjects);
+    renderCollection("mocks",day.mocks);
+    updateTotal();
+    status("Auto-save enabled");
+  }
+  function renderCollection(type,items) {
+    const list=document.getElementById(type==="subjects"?"subjectsList":"mocksList");
+    list.innerHTML="";
+    if(!items.length) {
+      const hint=document.createElement("div");hint.className="empty-hint";
+      hint.textContent=type==="subjects"?"No subjects yet. Add a subject to start planning.":"No mocks added yet. Add a mock when you schedule one.";
+      list.appendChild(hint);return;
+    }
+    items.forEach((item,index)=>{
+      const card=document.createElement("article");card.className="item-card";
+      card.innerHTML=`
+        <div class="item-top">
+          <div class="field"><label>${type==="subjects"?"SUBJECT":"MOCK"} TITLE</label><input type="text" class="item-title" value="${esc(item.title)}" placeholder="Enter title"></div>
+          <div class="field"><label>TIME (HOURS)</label><input type="number" class="item-time" min="0" step="0.25" value="${esc(item.time)}" placeholder="0"></div>
+          <button type="button" class="btn danger small remove-item">Remove</button>
+        </div>
+        <div class="tasks"></div>
+        <button type="button" class="btn small add-task" style="margin-top:10px">＋ Add task</button>`;
+      const title=card.querySelector(".item-title"),time=card.querySelector(".item-time");
+      title.addEventListener("input",()=>{item.title=title.value;scheduleSave()});
+      time.addEventListener("input",()=>{item.time=time.value;updateTotal();scheduleSave()});
+      card.querySelector(".remove-item").addEventListener("click",()=>{
+        if(!confirm(`Remove "${item.title || (type==="subjects"?"subject":"mock")}"?`))return;
+        items.splice(index,1);renderCollection(type,items);updateTotal();scheduleSave();
+      });
+      const tasks=card.querySelector(".tasks");
+      item.tasks.forEach((task,taskIndex)=>{
+        const row=document.createElement("div");row.className="task-row"+(task.done?" done":"");
+        row.innerHTML=`<input type="checkbox" aria-label="Mark task complete" ${task.done?"checked":""}><input type="text" value="${esc(task.text)}" placeholder="Enter task"><button type="button" class="btn danger small" aria-label="Remove task">✕</button>`;
+        const check=row.querySelector('input[type="checkbox"]'),text=row.querySelector('input[type="text"]');
+        check.addEventListener("change",()=>{task.done=check.checked;row.classList.toggle("done",task.done);scheduleSave()});
+        text.addEventListener("input",()=>{task.text=text.value;scheduleSave()});
+        row.querySelector("button").addEventListener("click",()=>{item.tasks.splice(taskIndex,1);renderCollection(type,items);scheduleSave()});
+        tasks.appendChild(row);
+      });
+      card.querySelector(".add-task").addEventListener("click",()=>{item.tasks.push({text:"",done:false});renderCollection(type,items);scheduleSave();const inputs=list.querySelectorAll(".item-card");inputs[ index ]?.querySelector(".tasks .task-row:last-child input[type=text]")?.focus()});
+      list.appendChild(card);
+    });
+  }
+  function updateTotal() {
+    document.getElementById("dayTotal").textContent=fmtHours(dayHours(data.days[currentDay]));
+  }
+  document.getElementById("dayDate").addEventListener("change",e=>{data.days[currentDay].date=e.target.value;scheduleSave()});
+  document.getElementById("dayNotes").addEventListener("input",e=>{data.days[currentDay].notes=e.target.value;scheduleSave()});
+  document.getElementById("addSubject").addEventListener("click",()=>{data.days[currentDay].subjects.push({title:"New Subject",time:"",tasks:[]});renderCollection("subjects",data.days[currentDay].subjects);scheduleSave()});
+  document.getElementById("addMock").addEventListener("click",()=>{data.days[currentDay].mocks.push({title:"New Mock",time:"",tasks:[]});renderCollection("mocks",data.days[currentDay].mocks);scheduleSave()});
+  document.getElementById("saveBtn").addEventListener("click",()=>persist(true));
+  document.getElementById("clearBtn").addEventListener("click",()=>{
+    if(!confirm(`Clear all data for Day ${currentDay}? This cannot be undone.`))return;
+    data.days[currentDay]=blankDay();renderDay();persist(true);
+  });
+  document.getElementById("prevBtn").addEventListener("click",()=>openDay(currentDay-1));
+  document.getElementById("nextBtn").addEventListener("click",()=>openDay(currentDay+1));
+  document.getElementById("homeBtn").addEventListener("click",showHome);
+  document.getElementById("exportBtn").addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="ssc-cgl-45-day-plan-backup.json";a.click();URL.revokeObjectURL(url);
+  });
+  document.getElementById("importBtn").addEventListener("click",()=>document.getElementById("importFile").click());
+  document.getElementById("importFile").addEventListener("change",async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{
+      const parsed=JSON.parse(await file.text());
+      if(!parsed.days || typeof parsed.days!=="object")throw new Error("Invalid backup");
+      for(let i=1;i<=45;i++){
+        const d=parsed.days[i];
+        if(d && typeof d==="object") data.days[i]={
+          date:d.date||"",subjects:Array.isArray(d.subjects)?d.subjects:[],
+          mocks:Array.isArray(d.mocks)?d.mocks:[],notes:d.notes||""
+        };
+      }
+      persist(true);if(!document.getElementById("detailPage").classList.contains("hidden"))renderDay();
+      alert("Backup imported successfully.");
+    }catch(err){alert("Could not import this file. Please select a valid planner backup.");}
+    e.target.value="";
+  });
+  renderHome();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Offline setup unavailable:", err));
+  });
+}
+</script>
+</body>
+</html>
