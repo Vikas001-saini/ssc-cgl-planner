@@ -99,7 +99,7 @@ textarea{resize:vertical;min-height:105px}
 <main id="homePage">
   <section class="stats">
     <div class="panel"><div class="stat-label">Days planned</div><div class="stat-value" id="plannedStat">0 / 45</div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-meta"><span>Planning progress</span><span id="progressPct">0%</span></div></div>
-    <div class="panel"><div class="stat-label">Total study time</div><div class="stat-value" id="hoursStat">0h</div><div class="subtitle">Across all 45 days</div></div>
+    <div class="panel"><div class="stat-label">Total study time</div><div class="stat-value" id="hoursStat">0:00</div><div class="subtitle">Across all 45 days</div></div>
     <div class="panel"><div class="stat-label">Tasks completed</div><div class="stat-value" id="tasksStat">0</div><div class="subtitle">Keep moving, one task at a time</div></div>
   </section>
   <div class="section-head"><h2>Your 45-day calendar</h2><span class="subtitle">Select a day to open its plan</span></div>
@@ -114,7 +114,7 @@ textarea{resize:vertical;min-height:105px}
   <section class="panel">
     <div class="day-meta">
       <div class="field date-field"><label for="dayDate">DATE</label><input type="date" id="dayDate"></div>
-      <div class="total-box"><span>Total study time</span><strong id="dayTotal">0h</strong></div>
+      <div class="total-box"><span>Total study time</span><strong id="dayTotal">0:00</strong></div>
     </div>
     <section class="group">
       <div class="group-head"><h3>📚 Subjects</h3><button class="btn primary small" id="addSubject" type="button">＋ Add Subject</button></div>
@@ -179,19 +179,30 @@ textarea{resize:vertical;min-height:105px}
   function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   }
-  function num(value) {
-    const n=parseFloat(value);
-    return Number.isFinite(n) && n>0 ? n : 0;
+  // Accept HH:MM for new entries and decimal hours for older saved data.
+  function toMinutes(value) {
+    const raw=String(value ?? "").trim();
+    if(!raw) return 0;
+    if(raw.includes(":")) {
+      const parts=raw.split(":");
+      if(parts.length!==2 || !/^\d+$/.test(parts[0]) || !/^\d{1,2}$/.test(parts[1])) return 0;
+      const h=Number(parts[0]), m=Number(parts[1]);
+      return m<60 ? h*60+m : 0;
+    }
+    const n=Number(raw);
+    return Number.isFinite(n) && n>0 ? Math.round(n*60) : 0;
   }
-  function fmtHours(n) {
-    return Number.isInteger(n) ? n+"h" : n.toFixed(2).replace(/0+$/,"").replace(/\.$/,"")+"h";
+  function fmtTime(totalMinutes) {
+    const minutes=Math.max(0,Math.round(totalMinutes));
+    const h=Math.floor(minutes/60), m=minutes%60;
+    return `${h}:${String(m).padStart(2,"0")}`;
   }
-  function dayHours(day) {
-    return [...day.subjects,...day.mocks].reduce((sum,item)=>sum+num(item.time),0);
+  function dayMinutes(day) {
+    return [...day.subjects,...day.mocks].reduce((sum,item)=>sum+toMinutes(item.time),0);
   }
   function hasData(day) {
     return !!(day.date || day.notes.trim() ||
-      [...day.subjects,...day.mocks].some(x=>x.title.trim() || num(x.time)>0 || x.tasks.some(t=>t.text.trim() || t.done)));
+      [...day.subjects,...day.mocks].some(x=>x.title.trim() || toMinutes(x.time)>0 || x.tasks.some(t=>t.text.trim() || t.done)));
   }
   function taskCounts(day) {
     const all=[...day.subjects,...day.mocks].flatMap(x=>x.tasks);
@@ -200,10 +211,10 @@ textarea{resize:vertical;min-height:105px}
   function renderHome() {
     const days=Object.values(data.days);
     const planned=days.filter(hasData).length;
-    const hours=days.reduce((s,d)=>s+dayHours(d),0);
+    const hours=days.reduce((s,d)=>s+dayMinutes(d),0);
     const tasks=days.reduce((s,d)=>s+taskCounts(d).done,0);
     document.getElementById("plannedStat").textContent=`${planned} / 45`;
-    document.getElementById("hoursStat").textContent=fmtHours(hours);
+    document.getElementById("hoursStat").textContent=fmtTime(hours);
     document.getElementById("tasksStat").textContent=tasks;
     document.getElementById("progressFill").style.width=(planned/45*100)+"%";
     document.getElementById("progressPct").textContent=Math.round(planned/45*100)+"%";
@@ -213,7 +224,7 @@ textarea{resize:vertical;min-height:105px}
       const d=data.days[i], card=document.createElement("button");
       card.type="button";card.className="day-card";
       const date=d.date ? new Date(d.date+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"}) : "Date not set";
-      card.innerHTML=`${hasData(d)?'<span class="tick">✓</span>':''}<span class="day-num">Day ${i}</span><span class="date">${esc(date)}</span><span class="hours">${fmtHours(dayHours(d))}</span>`;
+      card.innerHTML=`${hasData(d)?'<span class="tick">✓</span>':''}<span class="day-num">Day ${i}</span><span class="date">${esc(date)}</span><span class="hours">${fmtTime(dayMinutes(d))}</span>`;
       card.addEventListener("click",()=>openDay(i));
       grid.appendChild(card);
     }
@@ -256,7 +267,7 @@ textarea{resize:vertical;min-height:105px}
       card.innerHTML=`
         <div class="item-top">
           <div class="field"><label>${type==="subjects"?"SUBJECT":"MOCK"} TITLE</label><input type="text" class="item-title" value="${esc(item.title)}" placeholder="Enter title"></div>
-          <div class="field"><label>TIME (HOURS)</label><input type="number" class="item-time" min="0" step="0.25" value="${esc(item.time)}" placeholder="0"></div>
+          <div class="field"><label>TIME (HH:MM)</label><input type="text" inputmode="numeric" class="item-time" value="${esc(item.time ? fmtTime(toMinutes(item.time)) : "")}" placeholder="0:00"></div>
           <button type="button" class="btn danger small remove-item">Remove</button>
         </div>
         <div class="tasks"></div>
@@ -283,7 +294,7 @@ textarea{resize:vertical;min-height:105px}
     });
   }
   function updateTotal() {
-    document.getElementById("dayTotal").textContent=fmtHours(dayHours(data.days[currentDay]));
+    document.getElementById("dayTotal").textContent=fmtTime(dayMinutes(data.days[currentDay]));
   }
   document.getElementById("dayDate").addEventListener("change",e=>{data.days[currentDay].date=e.target.value;scheduleSave()});
   document.getElementById("dayNotes").addEventListener("input",e=>{data.days[currentDay].notes=e.target.value;scheduleSave()});
@@ -325,9 +336,7 @@ textarea{resize:vertical;min-height:105px}
 </script>
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Offline setup unavailable:", err));
-  });
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Offline setup unavailable:", err)));
 }
 </script>
 </body>
